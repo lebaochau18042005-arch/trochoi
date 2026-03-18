@@ -1,0 +1,83 @@
+{
+  "entities": {
+    "Question": {
+      "title": "Question",
+      "description": "A geography question for the competition",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["multiple-choice", "text"] },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "correctAnswer": { "type": "string" },
+        "explanation": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["content", "correctAnswer", "createdBy"]
+    },
+    "Room": {
+      "title": "Competition Room",
+      "description": "A live competition session",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "pin": { "type": "string" },
+        "hostId": { "type": "string" },
+        "status": { "type": "string", "enum": ["waiting", "playing", "finished"] },
+        "currentQuestionIndex": { "type": "number" },
+        "questionIds": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "settings": { "type": "object" }
+      },
+      "required": ["pin", "hostId", "status"]
+    },
+    "Participant": {
+      "title": "Participant",
+      "description": "A student in a competition room",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "score": { "type": "number" },
+        "isEliminated": { "type": "boolean" },
+        "lastAnswer": { "type": "string" },
+        "lastAnswerTime": { "type": "string", "format": "date-time" },
+        "isCorrect": { "type": "boolean" }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Teacher or student profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["teacher", "student"] },
+        "settings": { "type": "object" }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "questions": {
+      "schema": "Question",
+      "description": "Global and private question bank"
+    },
+    "rooms": {
+      "schema": "Room",
+      "description": "Live competition rooms"
+    },
+    "rooms/{roomId}/participants": {
+      "schema": "Participant",
+      "description": "Participants in a specific room"
+    },
+    "users": {
+      "schema": "User",
+      "description": "User profiles"
+    }
+  }
+}

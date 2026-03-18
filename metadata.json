@@ -1,0 +1,8 @@
+{
+  "name": "Rung Chuông Vàng",
+  "description": "Ứng dụng tổ chức thi đấu Rung chuông vàng môn Địa lý khối 10-12 với sự hỗ trợ của AI.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
